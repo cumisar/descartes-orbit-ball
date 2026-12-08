@@ -1,0 +1,11 @@
+# Local measurements: sequential CPU only, both result formats.
+# CUDA and MPI + CUDA measurements belong to the Lomonosov-2 server plans only.
+# local-commands.sh writes a selected plan using RAM and complete launch times.
+# samples is the minimum during sizing; this template is never overwritten.
+blocks 3
+seed 1
+samples 5
+warmup 1
+input local inputs/local.txt
+run sequential build/descartes_sequential
+run sequential_coordinate build/descartes_sequential --result coordinate

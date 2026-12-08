@@ -1,0 +1,21 @@
+{
+    "id": "descartes-journal",
+    "label": "ОРБИТЫ ДЕКАРТА",
+    "body_font": "PT Serif",
+    "heading_font": "PT Serif",
+    "mono_font": "IBM Plex Mono",
+    "accent": "9a4f2f",
+    "ink": "302820",
+    "muted": "75695e",
+    "pale": "faf5ee",
+    "rule": "d8cbbb",
+    "palette": [
+        "9a4f2f",
+        "547f7b",
+        "6e6295",
+        "a17c28",
+        "69755c"
+    ],
+    "plot_kind": "dot",
+    "grid": "e9e0d5"
+}

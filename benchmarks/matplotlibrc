@@ -1,0 +1,3 @@
+# Keep the existing plotter's labels inside exported SVG and PNG bounds.
+savefig.bbox: tight
+savefig.pad_inches: 0.15

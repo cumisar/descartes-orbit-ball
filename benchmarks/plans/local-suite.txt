@@ -1,0 +1,10 @@
+# Fixed CPU cases for the local workflow, derived from the same archived root.
+blocks 3
+seed 1
+samples 5
+warmup 1
+input local-r8 inputs/r8.txt
+input local-r10 inputs/r10.txt
+input local-r12 inputs/r12.txt
+run sequential build/descartes_sequential
+run sequential_coordinate build/descartes_sequential --result coordinate

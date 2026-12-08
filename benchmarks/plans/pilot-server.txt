@@ -1,0 +1,13 @@
+# One-node sizing trial, separate from the final measurements.
+# benchmark-job.sh with SIZING=1 profiles generated inputs through the C++ driver.
+blocks 1
+seed 1
+samples 1
+warmup 1
+input pilot inputs/pilot.txt
+run sequential build/descartes_sequential
+run sequential_coordinate build/descartes_sequential --result coordinate
+run cuda build/descartes_cuda
+run cuda_coordinate build/descartes_cuda --result coordinate
+run cuda_mpi mpirun --stdin none -x LD_LIBRARY_PATH -n 1 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate mpirun --stdin none -x LD_LIBRARY_PATH -n 1 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather

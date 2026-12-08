@@ -1,0 +1,114 @@
+# Strong scaling: one concrete input, both result representations, every P from 1 to 50.
+# One MPI rank and GPU per node. The untimed gather verifies every result; its
+# separately recorded time is excluded from construction. Adapt the maximum P
+# to the allocation before submitting. Generation is outside this collection.
+# PLAN=benchmarks/plans/strong-server.txt sbatch -N 50 --ntasks=50 benchmarks/benchmark-job.sh
+blocks 3
+seed 1
+samples 5
+warmup 1
+input strong inputs/strong.txt
+run sequential taskset --cpu-list 0 build/descartes_sequential
+run sequential_coordinate taskset --cpu-list 0 build/descartes_sequential --result coordinate
+run cuda build/descartes_cuda
+run cuda_coordinate build/descartes_cuda --result coordinate
+run cuda_mpi_full_1 mpirun --stdin none -x LD_LIBRARY_PATH -n 1 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_1 mpirun --stdin none -x LD_LIBRARY_PATH -n 1 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_2 mpirun --stdin none -x LD_LIBRARY_PATH -n 2 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_2 mpirun --stdin none -x LD_LIBRARY_PATH -n 2 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_3 mpirun --stdin none -x LD_LIBRARY_PATH -n 3 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_3 mpirun --stdin none -x LD_LIBRARY_PATH -n 3 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_4 mpirun --stdin none -x LD_LIBRARY_PATH -n 4 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_4 mpirun --stdin none -x LD_LIBRARY_PATH -n 4 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_5 mpirun --stdin none -x LD_LIBRARY_PATH -n 5 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_5 mpirun --stdin none -x LD_LIBRARY_PATH -n 5 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_6 mpirun --stdin none -x LD_LIBRARY_PATH -n 6 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_6 mpirun --stdin none -x LD_LIBRARY_PATH -n 6 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_7 mpirun --stdin none -x LD_LIBRARY_PATH -n 7 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_7 mpirun --stdin none -x LD_LIBRARY_PATH -n 7 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_8 mpirun --stdin none -x LD_LIBRARY_PATH -n 8 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_8 mpirun --stdin none -x LD_LIBRARY_PATH -n 8 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_9 mpirun --stdin none -x LD_LIBRARY_PATH -n 9 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_9 mpirun --stdin none -x LD_LIBRARY_PATH -n 9 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_10 mpirun --stdin none -x LD_LIBRARY_PATH -n 10 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_10 mpirun --stdin none -x LD_LIBRARY_PATH -n 10 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_11 mpirun --stdin none -x LD_LIBRARY_PATH -n 11 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_11 mpirun --stdin none -x LD_LIBRARY_PATH -n 11 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_12 mpirun --stdin none -x LD_LIBRARY_PATH -n 12 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_12 mpirun --stdin none -x LD_LIBRARY_PATH -n 12 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_13 mpirun --stdin none -x LD_LIBRARY_PATH -n 13 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_13 mpirun --stdin none -x LD_LIBRARY_PATH -n 13 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_14 mpirun --stdin none -x LD_LIBRARY_PATH -n 14 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_14 mpirun --stdin none -x LD_LIBRARY_PATH -n 14 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_15 mpirun --stdin none -x LD_LIBRARY_PATH -n 15 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_15 mpirun --stdin none -x LD_LIBRARY_PATH -n 15 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_16 mpirun --stdin none -x LD_LIBRARY_PATH -n 16 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_16 mpirun --stdin none -x LD_LIBRARY_PATH -n 16 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_17 mpirun --stdin none -x LD_LIBRARY_PATH -n 17 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_17 mpirun --stdin none -x LD_LIBRARY_PATH -n 17 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_18 mpirun --stdin none -x LD_LIBRARY_PATH -n 18 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_18 mpirun --stdin none -x LD_LIBRARY_PATH -n 18 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_19 mpirun --stdin none -x LD_LIBRARY_PATH -n 19 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_19 mpirun --stdin none -x LD_LIBRARY_PATH -n 19 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_20 mpirun --stdin none -x LD_LIBRARY_PATH -n 20 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_20 mpirun --stdin none -x LD_LIBRARY_PATH -n 20 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_21 mpirun --stdin none -x LD_LIBRARY_PATH -n 21 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_21 mpirun --stdin none -x LD_LIBRARY_PATH -n 21 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_22 mpirun --stdin none -x LD_LIBRARY_PATH -n 22 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_22 mpirun --stdin none -x LD_LIBRARY_PATH -n 22 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_23 mpirun --stdin none -x LD_LIBRARY_PATH -n 23 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_23 mpirun --stdin none -x LD_LIBRARY_PATH -n 23 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_24 mpirun --stdin none -x LD_LIBRARY_PATH -n 24 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_24 mpirun --stdin none -x LD_LIBRARY_PATH -n 24 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_25 mpirun --stdin none -x LD_LIBRARY_PATH -n 25 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_25 mpirun --stdin none -x LD_LIBRARY_PATH -n 25 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_26 mpirun --stdin none -x LD_LIBRARY_PATH -n 26 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_26 mpirun --stdin none -x LD_LIBRARY_PATH -n 26 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_27 mpirun --stdin none -x LD_LIBRARY_PATH -n 27 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_27 mpirun --stdin none -x LD_LIBRARY_PATH -n 27 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_28 mpirun --stdin none -x LD_LIBRARY_PATH -n 28 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_28 mpirun --stdin none -x LD_LIBRARY_PATH -n 28 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_29 mpirun --stdin none -x LD_LIBRARY_PATH -n 29 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_29 mpirun --stdin none -x LD_LIBRARY_PATH -n 29 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_30 mpirun --stdin none -x LD_LIBRARY_PATH -n 30 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_30 mpirun --stdin none -x LD_LIBRARY_PATH -n 30 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_31 mpirun --stdin none -x LD_LIBRARY_PATH -n 31 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_31 mpirun --stdin none -x LD_LIBRARY_PATH -n 31 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_32 mpirun --stdin none -x LD_LIBRARY_PATH -n 32 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_32 mpirun --stdin none -x LD_LIBRARY_PATH -n 32 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_33 mpirun --stdin none -x LD_LIBRARY_PATH -n 33 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_33 mpirun --stdin none -x LD_LIBRARY_PATH -n 33 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_34 mpirun --stdin none -x LD_LIBRARY_PATH -n 34 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_34 mpirun --stdin none -x LD_LIBRARY_PATH -n 34 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_35 mpirun --stdin none -x LD_LIBRARY_PATH -n 35 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_35 mpirun --stdin none -x LD_LIBRARY_PATH -n 35 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_36 mpirun --stdin none -x LD_LIBRARY_PATH -n 36 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_36 mpirun --stdin none -x LD_LIBRARY_PATH -n 36 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_37 mpirun --stdin none -x LD_LIBRARY_PATH -n 37 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_37 mpirun --stdin none -x LD_LIBRARY_PATH -n 37 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_38 mpirun --stdin none -x LD_LIBRARY_PATH -n 38 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_38 mpirun --stdin none -x LD_LIBRARY_PATH -n 38 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_39 mpirun --stdin none -x LD_LIBRARY_PATH -n 39 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_39 mpirun --stdin none -x LD_LIBRARY_PATH -n 39 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_40 mpirun --stdin none -x LD_LIBRARY_PATH -n 40 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_40 mpirun --stdin none -x LD_LIBRARY_PATH -n 40 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_41 mpirun --stdin none -x LD_LIBRARY_PATH -n 41 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_41 mpirun --stdin none -x LD_LIBRARY_PATH -n 41 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_42 mpirun --stdin none -x LD_LIBRARY_PATH -n 42 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_42 mpirun --stdin none -x LD_LIBRARY_PATH -n 42 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_43 mpirun --stdin none -x LD_LIBRARY_PATH -n 43 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_43 mpirun --stdin none -x LD_LIBRARY_PATH -n 43 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_44 mpirun --stdin none -x LD_LIBRARY_PATH -n 44 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_44 mpirun --stdin none -x LD_LIBRARY_PATH -n 44 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_45 mpirun --stdin none -x LD_LIBRARY_PATH -n 45 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_45 mpirun --stdin none -x LD_LIBRARY_PATH -n 45 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_46 mpirun --stdin none -x LD_LIBRARY_PATH -n 46 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_46 mpirun --stdin none -x LD_LIBRARY_PATH -n 46 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_47 mpirun --stdin none -x LD_LIBRARY_PATH -n 47 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_47 mpirun --stdin none -x LD_LIBRARY_PATH -n 47 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_48 mpirun --stdin none -x LD_LIBRARY_PATH -n 48 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_48 mpirun --stdin none -x LD_LIBRARY_PATH -n 48 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_49 mpirun --stdin none -x LD_LIBRARY_PATH -n 49 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_49 mpirun --stdin none -x LD_LIBRARY_PATH -n 49 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather
+run cuda_mpi_full_50 mpirun --stdin none -x LD_LIBRARY_PATH -n 50 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result full --gather
+run cuda_mpi_coordinate_50 mpirun --stdin none -x LD_LIBRARY_PATH -n 50 --map-by ppr:1:node:PE=14 --bind-to core build/descartes_cuda_mpi --result coordinate --gather

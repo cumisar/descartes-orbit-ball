@@ -1,0 +1,7 @@
+descartes-input 1
+root 71349 2332 26328 8221
+radius 16
+words 1
+generator packing-bound 1000 fixed-labels 0 1 steps 3 scale 1 seed 1
+chosen-root -396 477 2332 2413
+chosen-fixed-labels 1
